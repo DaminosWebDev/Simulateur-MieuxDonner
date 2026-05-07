@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulateur de réduction fiscale – Mieux Donner</title>
+  <meta name="description" content="Calculez votre réduction fiscale et découvrez le coût réel de votre don. Donner coûte moins que vous ne le pensez." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark">◆</span>
+        <span class="logo-text">Mieux Donner</span>
+      </div>
+      <nav class="header-nav">
+        <a href="#simulator">Simuler mon don</a>
+        <a href="#how-it-works">Comment ça marche</a>
+        <a href="#cta" class="btn-nav">Je veux donner</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="hero-eyebrow">Réduction fiscale</div>
+      <h1 class="hero-title">
+        Votre don coûte<br />
+        <em>bien moins</em> que<br />
+        vous ne le pensez.
+      </h1>
+      <p class="hero-subtitle">
+        66 % de votre don sont déduits de vos impôts. Simulez en quelques secondes le coût réel de votre générosité.
+      </p>
+      <a href="#simulator" class="btn-primary hero-cta">
+        Calculer ma réduction
+        <span class="btn-arrow">↓</span>
+      </a>
+      <div class="hero-proof">
+        <div class="proof-item">
+          <strong>66 %</strong>
+          <span>de réduction fiscale</span>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+          <strong>20 %</strong>
+          <span>de votre revenu imposable</span>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+          <strong>100 %</strong>
+          <span>de votre confiance requise</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulator -->
+  <section class="simulator-section" id="simulator">
+    <div class="container">
+      <div class="simulator-label">Simulateur</div>
+      <h2 class="simulator-title">Combien me coûte vraiment mon don ?</h2>
+      <p class="simulator-desc">
+        Ajustez le montant de votre don et votre situation fiscale pour découvrir votre coût réel après réduction d'impôt.
+      </p>
+
+      <div class="simulator-card">
+        <!-- Left Panel: Inputs -->
+        <div class="sim-inputs">
+
+          <div class="input-group">
+            <label class="input-label" for="amount">
+              Montant de mon don
+              <span class="input-hint">Par an</span>
+            </label>
+            <div class="slider-wrapper">
+              <div class="amount-display">
+                <input type="number" id="amount-input" value="100" min="1" max="10000" class="amount-number-input" />
+                <span class="currency">€</span>
+              </div>
+              <input type="range" id="amount" min="1" max="2000" value="100" step="1" class="slider" />
+              <div class="slider-labels">
+                <span>1 €</span>
+                <span>500 €</span>
+                <span>1 000 €</span>
+                <span>2 000 €</span>
+              </div>
+            </div>
+            <div class="quick-amounts">
+              <button class="quick-btn" data-amount="50">50 €</button>
+              <button class="quick-btn" data-amount="100">100 €</button>
+              <button class="quick-btn active" data-amount="150">150 €</button>
+              <button class="quick-btn" data-amount="300">300 €</button>
+              <button class="quick-btn" data-amount="500">500 €</button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">
+              Situation fiscale
+              <span class="input-hint">Impacte votre réduction</span>
+            </label>
+            <div class="tax-selector">
+              <button class="tax-btn active" data-rate="66" data-label="Particulier imposable">
+                <span class="tax-rate">66 %</span>
+                <span class="tax-name">Particulier imposable</span>
+              </button>
+              <button class="tax-btn" data-rate="75" data-label="Don aux organismes d'aide aux personnes en difficulté">
+                <span class="tax-rate">75 %</span>
+                <span class="tax-name">Aide aux personnes en difficulté</span>
+              </button>
+              <button class="tax-btn" data-rate="60" data-label="Entreprise soumise à l'IS">
+                <span class="tax-rate">60 %</span>
+                <span class="tax-name">Entreprise (IS)</span>
+              </button>
+            </div>
+            <p class="tax-info" id="tax-info">Article 200 du CGI – Don à une association d'intérêt général</p>
+          </div>
+
+          <div class="input-group frequency-group">
+            <label class="input-label">Fréquence du don</label>
+            <div class="frequency-toggle">
+              <button class="freq-btn active" data-freq="1" data-label="par an">Ponctuel</button>
+              <button class="freq-btn" data-freq="12" data-label="par mois">Mensuel</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Panel: Results -->
+        <div class="sim-results">
+          <div class="result-hero">
+            <div class="result-hero-label">Votre don au réel</div>
+            <div class="result-hero-amount">
+              <span class="result-real" id="real-cost">34</span>
+              <span class="result-currency">€</span>
+            </div>
+            <div class="result-hero-sub" id="result-freq-label">par an</div>
+          </div>
+
+          <div class="result-breakdown">
+            <div class="breakdown-row">
+              <div class="breakdown-item breakdown-don">
+                <div class="breakdown-icon">🎁</div>
+                <div class="breakdown-text">
+                  <span class="breakdown-label">Vous donnez</span>
+                  <span class="breakdown-value" id="r-don">100 €</span>
+                </div>
+              </div>
+              <div class="breakdown-arrow">→</div>
+              <div class="breakdown-item breakdown-reduction">
+                <div class="breakdown-icon">🏛</div>
+                <div class="breakdown-text">
+                  <span class="breakdown-label">L'État rembourse</span>
+                  <span class="breakdown-value reduction-val" id="r-reduction">66 €</span>
+                </div>
+              </div>
+              <div class="breakdown-arrow">→</div>
+              <div class="breakdown-item breakdown-reel">
+                <div class="breakdown-icon">✦</div>
+                <div class="breakdown-text">
+                  <span class="breakdown-label">Coût réel</span>
+                  <span class="breakdown-value reel-val" id="r-reel">34 €</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-bar-wrapper">
+            <div class="impact-bar-labels">
+              <span>Votre part</span>
+              <span>Part de l'État</span>
+            </div>
+            <div class="impact-bar">
+              <div class="bar-your" id="bar-your" style="width: 34%"></div>
+              <div class="bar-state" id="bar-state" style="width: 66%"></div>
+            </div>
+            <div class="impact-bar-values">
+              <span id="bar-your-label">34 €</span>
+              <span id="bar-state-label">66 €</span>
+            </div>
+          </div>
+
+          <div class="impact-message" id="impact-message">
+            Pour 34 € de votre poche, vous donnez l'équivalent d'un repas chaud à une famille chaque semaine.
+          </div>
+
+          <!-- Annual projection -->
+          <div class="annual-projection" id="annual-section">
+            <div class="annual-label">Sur l'année</div>
+            <div class="annual-values">
+              <div class="annual-item">
+                <span class="annual-val" id="annual-don">1 200 €</span>
+                <span class="annual-name">donnés</span>
+              </div>
+              <div class="annual-sep">–</div>
+              <div class="annual-item">
+                <span class="annual-val annual-red" id="annual-reduction">792 €</span>
+                <span class="annual-name">récupérés</span>
+              </div>
+              <div class="annual-sep">=</div>
+              <div class="annual-item">
+                <span class="annual-val annual-real" id="annual-real">408 €</span>
+                <span class="annual-name">coût réel</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section" id="cta">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-inner">
+          <div class="cta-left">
+            <div class="cta-eyebrow">Prêt à franchir le pas ?</div>
+            <h2 class="cta-title">
+              Transformez<br />votre impôt<br />en <em>impact</em>.
+            </h2>
+            <p class="cta-body">
+              Vous payez déjà des impôts. Faites en sorte qu'une partie serve les causes qui vous tiennent à cœur — sans que ça vous coûte vraiment plus.
+            </p>
+          </div>
+          <div class="cta-right">
+            <div class="cta-box">
+              <div class="cta-summary" id="cta-summary">
+                <div class="cta-sum-row">
+                  <span>Mon don annuel</span>
+                  <strong id="cta-don">100 €</strong>
+                </div>
+                <div class="cta-sum-row">
+                  <span>Réduction fiscale</span>
+                  <strong class="green" id="cta-reduction">– 66 €</strong>
+                </div>
+                <div class="cta-sum-divider"></div>
+                <div class="cta-sum-row cta-sum-total">
+                  <span>Mon coût réel</span>
+                  <strong id="cta-real">34 €</strong>
+                </div>
+              </div>
+              <a href="#" class="btn-cta" id="cta-btn">
+                Je fais ce don maintenant
+                <span>→</span>
+              </a>
+              <p class="cta-legal">
+                Don déductible à <span id="cta-rate">66</span> % – Reçu fiscal envoyé automatiquement
+              </p>
+              <div class="cta-share">
+                <span class="share-label">Partager ce simulateur :</span>
+                <button class="share-btn" onclick="shareSimulator('twitter')">𝕏 Twitter</button>
+                <button class="share-btn" onclick="shareSimulator('linkedin')">LinkedIn</button>
+                <button class="share-btn" onclick="copyLink()">🔗 Copier</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-section" id="how-it-works">
+    <div class="container">
+      <h2 class="how-title">Comment fonctionne la réduction fiscale ?</h2>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-number">01</div>
+          <h3 class="step-title">Vous faites un don</h3>
+          <p class="step-body">Vous choisissez un montant et une cause. Votre don part immédiatement vers l'association de votre choix.</p>
+        </div>
+        <div class="how-connector"></div>
+        <div class="how-step">
+          <div class="step-number">02</div>
+          <h3 class="step-title">Vous recevez un reçu fiscal</h3>
+          <p class="step-body">L'association vous envoie automatiquement un reçu Cerfa que vous renseignez dans votre déclaration de revenus.</p>
+        </div>
+        <div class="how-connector"></div>
+        <div class="how-step">
+          <div class="step-number">03</div>
+          <h3 class="step-title">L'État réduit vos impôts</h3>
+          <p class="step-body">Vous déduisez 66 % du montant donné de votre impôt sur le revenu. L'État finance ainsi votre générosité.</p>
+        </div>
+      </div>
+      <div class="how-legal">
+        <p>
+          ⚠️ La réduction fiscale s'applique dans la limite de 20 % du revenu imposable. Au-delà, l'excédent est reportable sur les 5 années suivantes. 
+          <a href="https://www.service-public.fr/particuliers/vosdroits/F427" target="_blank" rel="noopener">En savoir plus sur service-public.fr →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">◆</span>
+        <span class="logo-text">Mieux Donner</span>
+        <p class="footer-tagline">Donner mieux. Donner plus intelligemment.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Mentions légales</a>
+        <a href="#">Politique de confidentialité</a>
+        <a href="#">Contact</a>
+      </div>
+      <p class="footer-legal">
+        Les calculs sont fournis à titre indicatif. Consultez un conseiller fiscal pour votre situation personnelle. Réduction fiscale soumise à l'article 200 du Code Général des Impôts.
+      </p>
+    </div>
+  </footer>
+
+  <script src="simulator.js"></script>
+</body>
+</html>
